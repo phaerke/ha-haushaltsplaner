@@ -1,0 +1,173 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up Household Planner",
+        "description": "Keep track of recurring household chores. Add tasks afterwards in the Household Planner dashboard card.",
+        "data": {
+          "notify_services": "Benachrichtigen über",
+          "notify_time": "Tägliche Erinnerung um",
+          "shopping_list": "Einkaufsliste für Verbrauchsmaterial"
+        },
+        "data_description": {
+          "notify_services": "Push-Mitteilungen mit den Knöpfen Erledigt/Morgen/Nächste Woche.",
+          "shopping_list": "Optional: Benötigtes Material wird automatisch hinzugefügt, sobald eine Aufgabe bald fällig ist."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Der Haushaltsplaner ist bereits eingerichtet.",
+      "single_instance_allowed": "Der Haushaltsplaner ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Haushaltsplaner – Optionen",
+        "data": {
+          "notify_services": "Benachrichtigen über",
+          "notify_time": "Tägliche Erinnerung um",
+          "shopping_list": "Einkaufsliste für Verbrauchsmaterial"
+        },
+        "data_description": {
+          "notify_services": "Wird genutzt, wenn einer Aufgabe niemand zugewiesen ist oder für die Person kein eigener Dienst hinterlegt ist."
+        }
+      },
+      "persons": {
+        "title": "Benachrichtigung je Person",
+        "description": "Optional: Wenn eine Aufgabe einer Person zugewiesen ist, geht die Erinnerung nur an deren Gerät. Personen: {persons}"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "task": {
+        "state": {
+          "ok": "On track",
+          "soon": "Due soon",
+          "due": "Due today",
+          "overdue": "Overdue",
+          "paused": "Paused"
+        }
+      },
+      "overdue": {
+        "name": "Overdue"
+      },
+      "due_soon": {
+        "name": "Due soon"
+      },
+      "briefing": {
+        "name": "Briefing"
+      }
+    },
+    "switch": {
+      "vacation": {
+        "name": "Vacation mode"
+      }
+    },
+    "todo": {
+      "todo": {
+        "name": "Due tasks"
+      }
+    },
+    "calendar": {
+      "calendar": {
+        "name": "Schedule"
+      }
+    }
+  },
+  "selector": {
+    "interval_unit": {
+      "options": {
+        "days": "Days",
+        "weeks": "Weeks",
+        "months": "Months",
+        "years": "Years"
+      }
+    }
+  },
+  "services": {
+    "complete_task": {
+      "name": "Aufgabe erledigen",
+      "description": "Markiert eine Aufgabe als erledigt und plant die nächste Fälligkeit.",
+      "fields": {
+        "task": {
+          "name": "Aufgabe",
+          "description": "Name oder ID der Aufgabe."
+        },
+        "by": {
+          "name": "Erledigt von",
+          "description": "Person, die die Aufgabe erledigt hat."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Erledigungsdatum (Standard: heute)."
+        }
+      }
+    },
+    "snooze_task": {
+      "name": "Aufgabe verschieben",
+      "description": "Verschiebt eine Aufgabe um einige Tage.",
+      "fields": {
+        "task": {
+          "name": "Aufgabe",
+          "description": "Name oder ID der Aufgabe."
+        },
+        "days": {
+          "name": "Tage",
+          "description": "Um wie viele Tage verschieben."
+        }
+      }
+    },
+    "add_task": {
+      "name": "Aufgabe hinzufügen",
+      "description": "Legt eine neue zeitbasierte Aufgabe an.",
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "Bezeichnung der Aufgabe."
+        },
+        "icon": {
+          "name": "Icon",
+          "description": "MDI-Icon."
+        },
+        "interval_value": {
+          "name": "Intervall",
+          "description": "Anzahl der Einheiten."
+        },
+        "interval_unit": {
+          "name": "Einheit",
+          "description": "Tage, Wochen, Monate oder Jahre."
+        },
+        "next_due": {
+          "name": "Nächste Fälligkeit",
+          "description": "Datum der ersten Fälligkeit (Standard: heute)."
+        },
+        "lead_days": {
+          "name": "Vorwarnung",
+          "description": "Tage vorher als 'bald fällig' anzeigen."
+        },
+        "area_id": {
+          "name": "Bereich",
+          "description": "Raum der Aufgabe."
+        },
+        "notes": {
+          "name": "Notiz",
+          "description": "Anleitung oder Hinweise."
+        },
+        "assignees": {
+          "name": "Zuständig",
+          "description": "Zuständige Personen."
+        }
+      }
+    },
+    "send_reminders": {
+      "name": "Erinnerungen jetzt senden",
+      "description": "Verschickt sofort Erinnerungen für alle fälligen Aufgaben."
+    },
+    "get_briefing": {
+      "name": "Briefing abrufen",
+      "description": "Liefert einen Ansagetext und die Aufgaben nach Status."
+    }
+  }
+}
