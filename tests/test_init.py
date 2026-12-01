@@ -1,6 +1,7 @@
 from datetime import timedelta
 
 from homeassistant.core import HomeAssistant
+from homeassistant.setup import async_setup_component
 from homeassistant.util import dt as dt_util
 from pytest_homeassistant_custom_component.common import MockConfigEntry, async_mock_service
 
@@ -121,3 +122,12 @@ async def test_config_flow(hass: HomeAssistant, no_frontend):
     assert result["type"] == "create_entry"
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
     assert result["type"] == "abort"
+
+
+async def test_dashboard_resource(hass: HomeAssistant, no_frontend):
+    assert await async_setup_component(hass, "lovelace", {})
+    await setup(hass)
+    from homeassistant.components.lovelace.const import LOVELACE_DATA
+
+    items = hass.data[LOVELACE_DATA].resources.async_items()
+    assert [i["url"] for i in items] == ["/haushaltsplaner_static/haushaltsplaner-card.js?v=0.1.0"]

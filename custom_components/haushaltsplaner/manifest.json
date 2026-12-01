@@ -1,14 +1,23 @@
 {
   "domain": "haushaltsplaner",
   "name": "Haushaltsplaner",
-  "codeowners": ["@phaerke"],
+  "codeowners": [
+    "@phaerke"
+  ],
   "config_flow": true,
-  "dependencies": ["frontend", "http", "websocket_api"],
+  "dependencies": [
+    "frontend",
+    "http",
+    "websocket_api"
+  ],
   "documentation": "https://github.com/phaerke/ha-haushaltsplaner",
   "integration_type": "service",
   "iot_class": "calculated",
   "issue_tracker": "https://github.com/phaerke/ha-haushaltsplaner/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "after_dependencies": [
+    "lovelace"
+  ]
 }
